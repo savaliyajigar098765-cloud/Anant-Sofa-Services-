@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anant Sofa & Furnishing — Surat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       #faf7f3;
+      --cream-dark:  #f2ede5;
+      --blush:       #f5e6e0;
+      --blush-mid:   #dda898;
+      --gold:        #b8864e;
+      --gold-light:  #ede0cc;
+      --taupe:       #3d3028;
+      --taupe-mid:   #7a6a5a;
+      --taupe-light: #a89880;
+      --white:       #fff;
+      --serif:       'Playfair Display', Georgia, serif;
+      --sans:        'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--taupe);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── PAGE SETUP ── */
+    @page {
+      size: A4 portrait;
+      margin: 1cm 1.2cm;
+    }
+
+    section {
+      break-inside: avoid;
+      padding: 2.5rem 0;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem 0 2.5rem;
+      border-bottom: 1px solid rgba(180,150,120,0.2);
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blush);
+      color: var(--taupe-mid);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.8rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(180,130,110,0.2);
+      width: fit-content;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    h1.hero-title {
+      font-family: var(--serif);
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--taupe);
+      margin: 0;
+    }
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--taupe-mid);
+      border-left: 2px solid var(--gold);
+      padding-left: 0.8rem;
+    }
+    .hero-actions { display: none; }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+    }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--taupe);
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--gold); }
+    .hero-stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--taupe-light);
+      margin-top: 0.2rem;
+    }
+    .hero-right {
+      position: relative;
+      height: 280px;
+    }
+    .hero-img-main {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 4px 60px 4px 60px;
+    }
+    .hero-img-thumb { display: none; }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--taupe);
+      line-height: 1.2;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-body {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--taupe-mid);
+      max-width: 480px;
+    }
+    .divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 0.8rem 0;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      break-before: page;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-image-placeholder {
+      aspect-ratio: 4/5;
+      border-radius: 2px 60px 2px 60px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-image-placeholder img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 2px 60px 2px 60px;
+    }
+    .about-pill { display: none; }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.75rem; margin-top: 1.2rem;
+    }
+    .about-feature {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .about-feature-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      margin-top: 0.35rem; flex-shrink: 0;
+    }
+    .about-feature p {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--taupe-mid);
+    }
+
+    /* ── PRODUCTS ── */
+    #products {
+      break-before: page;
+    }
+    .products-header {
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+    }
+    .products-header .divider { margin: 0.8rem auto; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      background: var(--cream-dark);
+      border: 1px solid rgba(180,150,120,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .card-photo {
+      width: 100%;
+      height: 120px;
+      overflow: hidden;
+    }
+    .card-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 0.9rem 1rem 1rem;
+    }
+    .card-body h3 {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--taupe);
+      margin-bottom: 0.3rem;
+    }
+    .card-body p {
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: var(--taupe-mid);
+    }
+    .card-tag {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2rem;
+    }
+    .card-tag.service { background: #e8f5ee; border: 1px solid #a8d5bb; color: #2e7a50; }
+    .card-tag.product { background: var(--gold-light); border: 1px solid var(--gold); color: #6b4a1a; }
+
+    /* ── GALLERY ── */
+    #gallery {
+      break-before: page;
+      background: var(--cream-dark);
+      padding: 2rem 0;
+    }
+    .gallery-header {
+      text-align: center;
+      max-width: 400px;
+      margin: 0 auto 1.5rem;
+    }
+    .gallery-header .divider { margin: 0.8rem auto; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 130px;
+      gap: 8px;
+    }
+    .gallery-grid .g-wide { grid-column: span 2; }
+    .gallery-grid .g-tall { grid-row: span 2; }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .g-overlay, .g-label { display: none; }
+
+    /* ── WHY CHOOSE US ── */
+    #why {
+      break-before: page;
+      background: var(--taupe);
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+    }
+    #why .section-label { color: var(--gold); }
+    #why .section-title { color: var(--cream); }
+    #why .section-body { color: #c0b0a0; }
+    #why .divider { background: linear-gradient(to right, var(--gold), transparent); }
+    .why-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .why-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 1rem;
+      break-inside: avoid;
+    }
+    .why-num {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+      opacity: 0.8;
+    }
+    .why-item h4 {
+      font-family: var(--serif);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .why-item p {
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: #b0a090;
+    }
+
+    /* ── OWNERS ── */
+    #owners {
+      break-before: page;
+      background: var(--cream-dark);
+      padding: 2.5rem 0;
+    }
+    .owners-header {
+      text-align: center;
+      max-width: 420px;
+      margin: 0 auto 2rem;
+    }
+    .owners-header .divider { margin: 0.8rem auto; }
+    .owners-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .owner-card {
+      background: var(--cream);
+      border: 1px solid rgba(180,150,120,0.18);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .owner-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      border: 3px solid var(--gold-light);
+    }
+    .owner-avatar-initials {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--taupe-mid);
+    }
+    .owner-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--taupe);
+      margin-bottom: 0.2rem;
+    }
+    .owner-role {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .owner-desc {
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--taupe-mid);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      break-before: page;
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+    }
+    .contact-item-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: var(--blush);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-item-icon svg { width: 18px; height: 18px; }
+    .contact-item-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--taupe-light);
+      margin-bottom: 0.2rem;
+    }
+    .contact-item-value {
+      font-size: 0.88rem;
+      color: var(--taupe);
+      line-height: 1.5;
+    }
+    .contact-item-value a { color: var(--taupe); text-decoration: none; }
+    .contact-ctas { display: none; }
+    .contact-map {
+      background: var(--blush);
+      border-radius: 12px;
+      aspect-ratio: 4/3;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+    }
+    .contact-map svg { width: 40px; height: 40px; opacity: 0.3; }
+    .contact-map span {
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--taupe-mid); opacity: 0.6; font-family: monospace;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--taupe);
+      color: #b0a090;
+      text-align: center;
+      padding: 1.5rem;
+      break-before: avoid;
+    }
+    footer .footer-logo {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    footer .footer-logo span { color: var(--gold); }
+    footer p { font-size: 0.72rem; line-height: 1.7; }
+    footer a { color: var(--gold); text-decoration: none; }
+    .footer-divider { width: 36px; height: 1px; background: rgba(255,255,255,0.12); margin: 0.75rem auto; }
+
+    /* ── HIDE INTERACTIVE ELEMENTS ── */
+    nav, .wa-float, .hero-scroll { display: none !important; }
+    .fade-up { opacity: 1 !important; transform: none !important; }
+
+    /* ── PRINT OVERRIDES ── */
+    @media print {
+      body { background: var(--cream); }
+      #why { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card-photo img, .hero-img-main, .about-image-placeholder img, .gallery-item img {
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-badge">Est. in Surat, Gujarat</div>
+      <h1 class="hero-title">Anant Sofa &amp;<em>Furnishing</em></h1>
+      <p class="hero-sub">&#8220;Your Home Deserves the Best&#8221;</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">500<span>+</span></div>
+          <div class="hero-stat-label">Happy Homes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">10<span>+</span></div>
+          <div class="hero-stat-label">Years of Craft</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Product Lines</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-img-main" src="uploads/WhatsApp Image 2026-04-17 at 9.05.50 PM (2).jpeg" alt="Custom L-shape sofa" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-image-placeholder">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.05.51 PM.jpeg" alt="Anant Sofa shop" />
+      </div>
+      <div class="about-content">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">A Family Craft,<br /><em>Passed with Pride</em></h2>
+        <div class="divider"></div>
+        <p class="section-body">
+          Anant Sofa &amp; Furnishing is a trusted family-run business in the heart of Surat, Gujarat. Founded by the Savaliya brothers, we bring decades of craftsmanship and a deep passion for beautiful, comfortable living spaces to every home we serve.
+        </p>
+        <p class="section-body" style="margin-top:0.75rem;">
+          From custom-designed sofas to elegant curtains and quality foam products, every piece we make is built with care, precision, and a commitment to lasting satisfaction.
+        </p>
+        <div class="about-features">
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Custom craftsmanship for every budget</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Premium materials, durable finishes</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Home delivery &amp; fitting included</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Trusted by 500+ families in Surat</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS & SERVICES -->
+  <section id="products">
+    <div class="products-header">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Products &amp; <em>Services</em></h2>
+      <div class="divider"></div>
+      <p style="font-size:0.85rem;color:var(--taupe-mid);line-height:1.7;">Everything you need to transform your living space — crafted with care and delivered with love.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-photo"><img src="uploads/WhatsApp Image 2026-04-17 at 9.05.51 PM (2).jpeg" alt="Custom Sofa" /></div>
+        <div class="card-body">
+          <h3>Custom Sofas</h3>
+          <p>Handcrafted sofas tailored to your space — in fabric or leather, any size or shape.</p>
+          <span class="card-tag product">Product</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-photo"><img src="uploads/WhatsApp Image 2026-04-17 at 9.07.36 PM.jpeg" alt="Designer Curtains" /></div>
+        <div class="card-body">
+          <h3>Designer Curtains</h3>
+          <p>Beautiful curtains in a wide range of fabrics, colors, and patterns to elevate any room.</p>
+          <span class="card-tag product">Product</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-photo"><img src="uploads/WhatsApp Image 2026-04-17 at 9.07.37 PM.jpeg" alt="Roller Blinds" /></div>
+        <div class="card-body">
+          <h3>Roller Blinds</h3>
+          <p>Sleek roller blinds for precise light control — perfect for offices and bedrooms.</p>
+          <span class="card-tag product">Product</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-photo"><img src="uploads/WhatsApp Image 2026-04-17 at 9.08.14 PM.jpeg" alt="Bed with Foam" /></div>
+        <div class="card-body">
+          <h3>Foam &amp; Bed Products</h3>
+          <p>High-density foam mattresses and custom beds built for ultimate comfort.</p>
+          <span class="card-tag product">Product</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-photo"><img src="uploads/WhatsApp Image 2026-04-17 at 9.05.49 PM.jpeg" alt="Sofa Repairing" /></div>
+        <div class="card-body">
+          <h3>Sofa Repairing</h3>
+          <p>Expert repair — bring your worn-out sofa back to life with new foam, fabric, or frames.</p>
+          <span class="card-tag service">Service</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-photo"><img src="uploads/WhatsApp Image 2026-04-17 at 9.06.46 PM.jpeg" alt="Sofa Washing" /></div>
+        <div class="card-body">
+          <h3>Sofa Washing</h3>
+          <p>Professional deep-cleaning that removes stains, odors, and allergens.</p>
+          <span class="card-tag service">Service</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gallery-header">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">From Our <em>Portfolio</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g-wide g-tall">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.05.50 PM (2).jpeg" alt="L-shape grey sofa" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.06.46 PM.jpeg" alt="Leather sofa" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.06.46 PM (1).jpeg" alt="Brown leather sofa" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.07.36 PM.jpeg" alt="Beige curtains" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.07.37 PM.jpeg" alt="Roller blinds" />
+      </div>
+      <div class="gallery-item g-wide">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.05.51 PM (1).jpeg" alt="Blue L-shape sofa" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.07.35 PM.jpeg" alt="Sheer curtains" />
+      </div>
+      <div class="gallery-item">
+        <img src="uploads/WhatsApp Image 2026-04-17 at 9.08.14 PM.jpeg" alt="Bed" />
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why">
+    <div class="why-layout">
+      <div class="why-intro">
+        <div class="section-label">Our Promise</div>
+        <h2 class="section-title">Why Families<br /><em>Trust Us</em></h2>
+        <div class="divider"></div>
+        <p class="section-body" style="color:#c0b0a0;">We don't just sell furniture — we build relationships, one home at a time.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <h4>Custom Craftsmanship</h4>
+          <p>Every sofa and furnishing is made to order — tailored to your exact size, style, and budget.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <h4>Premium Materials</h4>
+          <p>We use only quality fabrics, durable foam, and solid frames — for furniture that lasts years.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <h4>Home Delivery &amp; Fitting</h4>
+          <p>We bring your order to your door and install it — no hassle, no extra cost.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <h4>Trusted Family Business</h4>
+          <p>Run by the Savaliya family with pride — honest pricing, personal attention.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">05</div>
+          <h4>500+ Happy Homes</h4>
+          <p>Our reputation is built on the smiles of hundreds of satisfied families across Surat.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-num">06</div>
+          <h4>After-Sale Support</h4>
+          <p>Repairs, washing, and adjustments always available — we stay by your side.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET THE OWNERS -->
+  <section id="owners">
+    <div class="owners-header">
+      <div class="section-label">The People Behind the Craft</div>
+      <h2 class="section-title">Meet the <em>Owners</em></h2>
+      <div class="divider"></div>
+      <p style="font-size:0.85rem;color:var(--taupe-mid);line-height:1.7;">Two brothers, one vision — making every home in Surat a little more beautiful.</p>
+    </div>
+    <div class="owners-grid">
+      <div class="owner-card">
+        <div class="owner-avatar"><span class="owner-avatar-initials">MS</span></div>
+        <div class="owner-name">Mitul Savaliya</div>
+        <div class="owner-role">Co-Founder &amp; Craftsman</div>
+        <p class="owner-desc">With years of hands-on experience in sofa crafting and upholstery, Mitul leads the production side — ensuring every piece meets the highest standards of quality and comfort.</p>
+      </div>
+      <div class="owner-card">
+        <div class="owner-avatar"><span class="owner-avatar-initials">MS</span></div>
+        <div class="owner-name">Maulik Savaliya</div>
+        <div class="owner-role">Co-Founder &amp; Design Lead</div>
+        <p class="owner-desc">Maulik brings the design vision and customer relationships to life — helping each client find the perfect style for their home with warmth, expertise, and a genuine smile.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Visit Us or<br /><em>Reach Out</em></h2>
+        <div class="divider"></div>
+        <p class="section-body" style="margin-bottom:1.5rem;">Ready to transform your home? Give us a call or visit our showroom in Surat.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#b8864e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-value">125, Shraddha Society, Near Sathana Community Hall,<br />Jakatnaka, Surat, Gujarat</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#b8864e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value">+91 97120 28180 &nbsp;·&nbsp; +91 81416 47122</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="#b8864e"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-value">wa.me/919712028180</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7a6a5a" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Map — Jakatnaka, Surat</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Anant <span>Sofa</span> &amp; Furnishing</div>
+    <div class="footer-divider"></div>
+    <p>125, Shraddha Society, Near Sathana Community Hall, Jakatnaka, Surat, Gujarat &nbsp;·&nbsp; +91 97120 28180 &nbsp;·&nbsp; +91 81416 47122</p>
+    <div class="footer-divider"></div>
+    <p style="font-size:0.65rem;opacity:0.45;">© 2025 Anant Sofa &amp; Furnishing. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Wait for fonts to load then print
+    document.fonts.ready.then(function() {
+      setTimeout(function() {
+        window.print();
+      }, 500);
+    });
+  </script>
+
+</body>
+</html>
